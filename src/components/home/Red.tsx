@@ -10,7 +10,7 @@ import { Isotipo } from './Isotipo'
  */
 const NODOS = [
   { titulo: 'Profesionales', linea: 'cuentan su día de trabajo', Icono: UsersRound, color: '#1e5ba0', fondo: 'bg-[var(--ocean)] text-white' },
-  { titulo: 'Universidades', linea: '50 para comparar', Icono: GraduationCap, color: '#c97f5e', fondo: 'bg-[var(--terra)] text-white' },
+  { titulo: 'Universidades', linea: '+50 para comparar', Icono: GraduationCap, color: '#c97f5e', fondo: 'bg-[var(--terra)] text-white' },
   { titulo: 'Empresas', linea: 'donde se trabaja de eso', Icono: BriefcaseBusiness, color: '#f5ede0', fondo: 'bg-[var(--crema)] text-[var(--navy)]' },
   { titulo: 'Eventos', linea: 'para verlo en persona', Icono: CalendarHeart, color: '#dfeaf6', fondo: 'bg-[var(--cielo)] text-[var(--navy)]' },
 ]

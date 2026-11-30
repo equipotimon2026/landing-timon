@@ -16,6 +16,7 @@
  */
 
 import { URL_EMPEZAR } from '@/lib/landing'
+import { LIST_PRICE_ARS, fmtArs } from '@/lib/pricing'
 
 export type Pregunta = { q: string; a: string }
 
@@ -59,31 +60,49 @@ export const COPY_BASE: CopyHome = {
   redBajada: 'Así no decide por un folleto o por lo que le contó un amigo.',
   appTitular: 'Esto es lo que hace **tu hijo en Timon**.',
   paraVosTitular: 'Vos sabés en qué anda **sin tener que preguntarle**.',
-  pruebaTitular: 'Se lo mostramos a gente **que sabe del tema**.',
-  formTitular: 'Contanos de **tu hijo o hija**.',
-  formBajada: 'Te escribimos por WhatsApp en menos de 24 h. Sin compromiso.',
+  pruebaTitular: 'Trabajamos con quienes **acompañan esta decisión**.',
+  formTitular: 'Elegí **día y horario**.',
+  formBajada: 'Una charla corta con el equipo para contarte cómo funciona. No te cobramos nada por agendar.',
   preguntasTitular: 'Lo que **suelen preguntarnos**.',
   preguntas: [
     {
-      q: '¿Es otro test vocacional?',
-      a: 'Arranca con unas paradas para conocerse, pero eso es solo el principio. Después investiga cómo se trabaja en cada área, recibe su informe y compara universidades.',
+      q: '¿Qué hace distinto a Timon?',
+      a: 'No son 20 preguntas y un resultado. Es una experiencia de 13 módulos diseñada por profesionales de la orientación vocacional, que además reúne en un solo lugar la información de carreras, universidades y salida laboral. Así tu hijo decide conociéndose y conociendo sus opciones.',
     },
     {
-      q: '¿Mi hijo lo va a usar?',
-      a: 'Cada parada dura menos de 10 minutos y se hace desde el celular. Lo probaron alumnos de 5° y 6° año del Colegio María Guadalupe y les gustó. Además, vos ves si avanza.',
+      q: '¿Qué recibe mi hijo al terminar?',
+      a: 'Un informe vocacional con quién es (intereses, talentos, valores y forma de ser) y las 6 carreras con más afinidad, cada una con por qué le encaja, su salida laboral, cuánto se gana y dónde estudiarla.',
     },
-    { q: '¿Cuánto cuesta?', a: 'Empezar es gratis. El precio depende del plan, y te lo contamos cuando te escribimos.' },
+    {
+      q: '¿Y si no tiene idea de qué le gusta?',
+      a: 'Para eso está: la mayoría arranca así. Los primeros módulos son para conocerse, sin nombrar carreras, así no siente que ya hay una respuesta.',
+    },
+    {
+      q: '¿Y si ya tiene una carrera en mente?',
+      a: 'También le sirve: confirma si le encaja, conoce cómo es trabajar de eso y descubre opciones parecidas que quizás no conocía.',
+    },
+    {
+      q: '¿Cuánto cuesta?',
+      a: `Empezar es gratis y no pide tarjeta. Hace los primeros módulos y, si quieren que siga, el recorrido completo sale ${fmtArs(LIST_PRICE_ARS)}, en un solo pago. Para comparar: un proceso tradicional de 6 a 8 sesiones cuesta entre $500.000 y $900.000.`,
+    },
+    {
+      q: '¿Puede hablar con un profesional?',
+      a: 'Sí. Si quieren, pueden sumar una devolución con un profesional de la orientación vocacional, que se agenda desde la app.',
+    },
     {
       q: '¿Quién está detrás?',
-      a: 'Somos Facu, Feli y Nico, de Argentina. Una psicopedagoga evaluó la metodología y un equipo profesional de la UBA la revisó.',
+      a: 'Somos Facu, Feli y Nico. Diseñamos Timon junto a psicopedagogos y psicólogos, y hoy lo usan colegios y profesionales de la orientación vocacional.',
     },
-    { q: '¿Puedo ver sus respuestas?', a: 'No. Lo que responde es suyo. Vos ves cómo avanza y el informe final.' },
+    {
+      q: '¿Puedo ver sus respuestas?',
+      a: 'No: lo que responde es suyo, y eso le da libertad para contestar con sinceridad. Vos ves cómo avanza y su informe final.',
+    },
   ],
   accion: {
-    texto: 'Quiero anotar a mi hijo',
-    corto: 'Anotalo',
+    texto: 'Quiero que mi hijo lo haga',
+    corto: 'Quiero que lo haga',
     destino: '#anotalo',
-    micro: 'Te escribimos en menos de 24 h. Sin compromiso.',
+    micro: 'Elegís día y horario para hablar con nosotros. No te cobramos nada por agendar.',
   },
 }
 
@@ -113,11 +132,11 @@ export const COPY_CHICOS: CopyHome = {
   preguntas: [
     {
       q: '¿Es otro test vocacional?',
-      a: 'Arranca con unas paradas para conocerte, pero eso es solo el principio. Después investigás cómo se trabaja en cada área, recibís tu informe y comparás universidades.',
+      a: 'Arranca con unos módulos para conocerte, pero eso es solo el principio. Después investigás cómo se trabaja en cada área, recibís tu informe y comparás universidades.',
     },
     {
       q: '¿Cuánto tiempo me lleva?',
-      a: 'Cada parada dura menos de 10 minutos y la hacés desde el celular. Lo cortás y lo seguís cuando quieras.',
+      a: 'Cada módulo dura menos de 10 minutos y lo hacés desde el celular. Lo cortás y lo seguís cuando quieras.',
     },
     {
       q: '¿Cuánto cuesta?',

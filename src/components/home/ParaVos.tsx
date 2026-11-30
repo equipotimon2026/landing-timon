@@ -53,7 +53,7 @@ export function ParaVos({ publico = 'padres' }: { publico?: Publico }) {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--durazno)] font-semibold text-[var(--terra-hondo)]">S</span>
               <div className="leading-tight">
                 <p className="font-semibold">Sofía</p>
-                <p className="text-[13px] text-[var(--tenue)]">9 de 13 paradas</p>
+                <p className="text-[13px] text-[var(--tenue)]">9 de 13 módulos</p>
               </div>
             </div>
             <span className="text-[14px] font-medium text-[var(--ocean)]">En camino</span>
