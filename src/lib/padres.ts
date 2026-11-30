@@ -1,4 +1,4 @@
-import { APP_URL, CONTACT_EMAIL } from '@/lib/programa'
+import { APP_URL } from '@/lib/programa'
 
 /**
  * Flujo de venta a padres (plan con Facu del 11/11/2026): el padre deja sus
@@ -88,10 +88,9 @@ export function urlLlamadaFamilia(token: string) {
 }
 
 /**
- * Agenda para hablar 15 minutos con el equipo.
- * TODO: cargar el link real de agenda en NEXT_PUBLIC_AGENDA_URL. Mientras no
- * esté, cae en un mail a info@.
+ * Agenda para hablar con el equipo. Desde el 30/11 el botón principal de la
+ * home abre este calendario directo (Agenda.tsx): el padre elige día y horario
+ * y recién ahí deja nombre y contacto. Se puede pisar con NEXT_PUBLIC_AGENDA_URL.
  */
 export const AGENDA_URL =
-  process.env.NEXT_PUBLIC_AGENDA_URL ||
-  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Quiero agendar 15 minutos (padres)')}`
+  process.env.NEXT_PUBLIC_AGENDA_URL || 'https://calendly.com/facundo-cognisanalytics/new-meeting'

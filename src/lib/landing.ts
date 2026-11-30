@@ -96,7 +96,7 @@ export const LO_QUE_DICEN: { quien: string; rol: string; texto: string; imagen: 
 export const NUMEROS_PRUEBA = [
   { valor: '13', texto: 'módulos' },
   { valor: '10', texto: 'dimensiones de análisis' },
-  { valor: '300', texto: 'carreras en 50 universidades' },
+  { valor: '300', texto: 'carreras en +50 universidades' },
   { valor: '~10.000', texto: 'combinaciones analizadas' },
 ]
 

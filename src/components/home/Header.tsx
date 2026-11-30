@@ -28,15 +28,18 @@ export function Header({ accion }: { accion: Accion }) {
               {l.texto}
             </a>
           ))}
+          {/* Botón secundario, visible también en celular: que quien ya tiene
+              cuenta entre y no vuelva a dejar sus datos (Facu, 26/11). */}
           <a
             href={URL_ENTRAR}
-            className="hidden rounded-full px-3 py-1.5 text-[var(--texto2)] transition-colors hover:text-[var(--texto)] sm:block"
+            className="inline-flex h-10 items-center whitespace-nowrap rounded-full border border-[var(--ocean)] bg-white px-4 text-[14px] font-semibold text-[var(--ocean)] transition-colors hover:bg-[var(--cielo)] md:ml-2"
           >
-            Entrar
+            <span className="sm:hidden">Ingresá</span>
+            <span className="hidden sm:inline">¿Ya tenés cuenta? Ingresá</span>
           </a>
           <a
             href={accion.destino}
-            className="ml-2 inline-flex h-10 items-center rounded-full bg-[var(--terra)] px-5 text-[14px] font-semibold text-white shadow-[0_3px_0_var(--terra-hondo)] transition-[background-color,transform,box-shadow] hover:bg-[#bd7252] active:translate-y-[3px] active:shadow-none"
+            className="ml-2 hidden whitespace-nowrap sm:inline-flex h-10 items-center rounded-full bg-[var(--terra)] px-5 text-[14px] font-semibold text-white shadow-[0_3px_0_var(--terra-hondo)] transition-[background-color,transform,box-shadow] hover:bg-[#bd7252] active:translate-y-[3px] active:shadow-none"
           >
             {accion.corto ?? accion.texto}
           </a>
