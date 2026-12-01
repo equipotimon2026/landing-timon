@@ -75,7 +75,7 @@ export function urlHijoFamilia(token: string) {
 
 /** Texto fijo del WhatsApp del padre al hijo: no lleva datos de nadie. */
 export function urlWhatsappHijo(link: string) {
-  const texto = `Te anoté en Timon para que veas qué carreras van con vos, dónde estudiarlas y de qué se trabaja. Son paradas cortas que hacés desde el celu. Empezá acá: ${link}`
+  const texto = `Te anoté en Timon para que veas qué carreras van con vos, dónde estudiarlas y de qué se trabaja. Son módulos cortos que hacés desde el celu. Empezá acá: ${link}`
   return `https://wa.me/?text=${encodeURIComponent(texto)}`
 }
 
