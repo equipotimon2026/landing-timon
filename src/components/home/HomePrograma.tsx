@@ -39,7 +39,7 @@ const NUMEROS = [
   { valor: 10000, texto: 'combinaciones analizadas para encontrar sus carreras con más afinidad', prefijo: '+' },
 ]
 
-/** Las tres cajas de la sección 5. Los [ ] los completa Facu con los datos reales. */
+/** Las tres cajas de la sección 5. Solo datos ciertos, sacados de LO_QUE_DICEN en lib/landing.ts y de NUMEROS_PRUEBA (Nico, 01/12: nada entre corchetes). */
 const INSTITUCIONES = [
   {
     titulo: 'Profesionales de la orientación',
@@ -48,13 +48,13 @@ const INSTITUCIONES = [
   },
   {
     titulo: 'Colegios',
-    texto: '[N] colegios ya lo usan con sus alumnos.',
-    logos: '[logos o nombres]',
+    texto: 'Lo probaron alumnos de 5° y 6° año del Colegio María Guadalupe.',
+    logos: null,
   },
   {
     titulo: 'Universidades',
-    texto: 'Trabajamos con universidades para tener carreras e inscripciones al día.',
-    logos: '[nombres]',
+    texto: 'Un equipo profesional de la UBA revisó la metodología. Y comparás carreras de más de 50 universidades.',
+    logos: null,
   },
 ]
 
@@ -166,8 +166,7 @@ export function HomePrograma({
           </div>
         </section>
 
-        {/* ── 5. Institucionalidad (cambios de Facu, 26/11) ──────────────
-            Los [ ] los completa Facu con los datos reales antes de publicar. */}
+        {/* ── 5. Institucionalidad (cambios de Facu, 26/11) ────────────── */}
         <section className="mx-auto max-w-[1180px] px-5 pb-24 sm:pb-32">
           <Aparece>
             <h2 className={`${h2} max-w-[16ch]`}>
