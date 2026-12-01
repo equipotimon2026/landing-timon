@@ -12,9 +12,8 @@ import { Aparece } from '@/components/home/Aparece'
 import { Dibujo, Nota, Trazo } from '@/components/home/Dibujo'
 import { Areas } from '@/components/home/Areas'
 import { Contador } from '@/components/home/Contador'
-import { Anotalo } from '@/components/home/Anotalo'
+import { Agenda } from '@/components/home/Agenda'
 import { Isologo } from '@/components/home/Isotipo'
-import { LO_QUE_DICEN } from '@/lib/landing'
 import { CONTACT_EMAIL } from '@/lib/programa'
 import type { CopyHome, Publico } from '@/lib/variantes'
 import { Resaltado } from '@/components/home/Resaltado'
@@ -34,10 +33,29 @@ import { Resaltado } from '@/components/home/Resaltado'
  */
 
 const NUMEROS = [
-  { valor: 16, texto: 'áreas de trabajo' },
-  { valor: 300, texto: 'carreras' },
-  { valor: 50, texto: 'universidades' },
-  { valor: 10000, texto: 'combinaciones analizadas', prefijo: '+' },
+  { valor: 16, texto: 'áreas de trabajo para explorar' },
+  { valor: 300, texto: 'carreras contra las que se cruza su perfil', prefijo: '+' },
+  { valor: 50, texto: 'universidades para comparar dónde estudiarlas', prefijo: '+' },
+  { valor: 10000, texto: 'combinaciones analizadas para encontrar sus carreras con más afinidad', prefijo: '+' },
+]
+
+/** Las tres cajas de la sección 5. Solo datos ciertos, sacados de LO_QUE_DICEN en lib/landing.ts y de NUMEROS_PRUEBA (Nico, 01/12: nada entre corchetes). */
+const INSTITUCIONES = [
+  {
+    titulo: 'Profesionales de la orientación',
+    texto: 'Diseñaron y validaron la metodología, y la usan en sus consultas privadas.',
+    logos: null,
+  },
+  {
+    titulo: 'Colegios',
+    texto: 'Lo probaron alumnos de 5° y 6° año del Colegio María Guadalupe.',
+    logos: null,
+  },
+  {
+    titulo: 'Universidades',
+    texto: 'Un equipo profesional de la UBA revisó la metodología. Y comparás carreras de más de 50 universidades.',
+    logos: null,
+  },
 ]
 
 const h2 = 'display text-[clamp(2.5rem,5.4vw,4.6rem)]'
@@ -148,34 +166,43 @@ export function HomePrograma({
           </div>
         </section>
 
-        {/* ── 5. Prueba: lo revisaron (citas reales de src/lib/landing.ts) ─ */}
+        {/* ── 5. Institucionalidad (cambios de Facu, 26/11) ────────────── */}
         <section className="mx-auto max-w-[1180px] px-5 pb-24 sm:pb-32">
           <Aparece>
-            <h2 className={`${h2} max-w-[14ch]`}>
+            <h2 className={`${h2} max-w-[16ch]`}>
               <Resaltado texto={copy.pruebaTitular} />
             </h2>
+            {!esChico && (
+              <p className="mt-5 max-w-[60ch] text-[19px] text-[var(--texto2)]">
+                Diseñado con profesionales de la orientación vocacional, hoy lo usan colegios y profesionales en sus
+                consultas privadas, y trabajamos con universidades para estar al día.
+              </p>
+            )}
           </Aparece>
           <ul className="mt-12 grid gap-4 md:grid-cols-3">
-            {LO_QUE_DICEN.map((c, i) => {
+            {INSTITUCIONES.map((c, i) => {
               const tono = TONOS_CITA[i % TONOS_CITA.length]
               return (
-                <li key={c.quien} className={`tesela flex flex-col justify-between rounded-[30px] p-8 ${tono.caja}`}>
+                <li key={c.titulo} className={`tesela flex flex-col justify-between gap-8 rounded-[30px] p-8 ${tono.caja}`}>
                   <div>
-                    <span aria-hidden className={`block h-7 font-[family-name:var(--font-serif)] text-[64px] leading-[0.9] ${tono.comilla}`}>
-                      “
-                    </span>
-                    <blockquote className="mt-3 text-[21px] font-medium leading-[1.4] tracking-[-0.02em]">
-                      {c.texto.replace(/==/g, '').replace(/[“”]/g, '')}
-                    </blockquote>
+                    <p className="text-[24px] font-semibold leading-tight tracking-[-0.02em]">{c.titulo}</p>
+                    <p className="mt-3 text-[17px] leading-[1.5] text-[var(--texto2)]">{c.texto}</p>
                   </div>
-                  <p className="mt-10 text-[14px] leading-snug">
-                    <span className="block font-semibold">{c.quien}</span>
-                    <span className="text-[var(--texto2)]">{c.rol}</span>
-                  </p>
+                  {c.logos && (
+                    <div className="flex h-16 items-center justify-center rounded-2xl border border-dashed border-[var(--texto2)]/30 text-[13px] text-[var(--tenue)]">
+                      {c.logos}
+                    </div>
+                  )}
                 </li>
               )
             })}
           </ul>
+          <div className="mt-12 flex flex-col-reverse border-l-2 border-[var(--terra)] pl-5">
+            <p className="mt-2 text-[16px] text-[var(--texto2)]">chicos ya usaron Timon</p>
+            <p className="display text-[clamp(2.6rem,5vw,4.2rem)]">
+              <Contador valor={700} prefijo="+" />
+            </p>
+          </div>
         </section>
 
         {/* ── 6. Formulario (ocean) ────────────────────────────────────── */}
@@ -207,7 +234,7 @@ export function HomePrograma({
                     <Cta accion={copy.accion} tono="terra" claro />
                   </div>
                 ) : (
-                  <Anotalo origen={origen} />
+                  <Agenda origen={origen} />
                 )}
               </div>
             </div>

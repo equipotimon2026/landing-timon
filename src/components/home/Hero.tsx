@@ -179,6 +179,7 @@ export function Hero({
               {accion.texto}
               <ArrowRight size={18} aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
             </a>
+            <p className="mx-auto mt-3 max-w-[44ch] text-[14px] text-[var(--tenue)]">{accion.micro}</p>
           </motion.div>
           {publico === 'padres' && <EntradaChicos />}
         </motion.div>

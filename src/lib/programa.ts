@@ -29,9 +29,9 @@ export const LUGARES_RESTANTES: number | null = null
  */
 export const GARANTIA = {
   nombre: 'Garantía "Tu mapa o tu plata"',
-  corta: 'Si terminás las 13 paradas y tu informe no te sirve, te devolvemos el 100%.',
+  corta: 'Si terminás los 13 módulos y tu informe no te sirve, te devolvemos el 100%.',
   larga:
-    'Hacé las 13 paradas. Si cuando leés tu informe no tenés al menos una carrera que quieras investigar en serio, nos escribís y te devolvemos el 100% de lo que pagaste. Sin formularios ni vueltas.',
+    'Hacé los 13 módulos. Si cuando leés tu informe no tenés al menos una carrera que quieras investigar en serio, nos escribís y te devolvemos el 100% de lo que pagaste. Sin formularios ni vueltas.',
 }
 
 /**

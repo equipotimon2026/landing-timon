@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: COPY_BASE.metaDescripcion,
   openGraph: {
     title: COPY_BASE.metaTitulo,
-    description: '16 áreas de trabajo, 300 carreras y 50 universidades para que tu hijo o hija decida sabiendo qué elige.',
+    description: '16 áreas de trabajo, +300 carreras y +50 universidades para que tu hijo o hija decida sabiendo qué elige.',
     locale: 'es_AR',
     type: 'website',
   },

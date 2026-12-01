@@ -17,7 +17,7 @@ export function Paradas() {
   const encendido = visto
 
   return (
-    <ol ref={ref} aria-label="13 paradas" className="flex items-center gap-[6px]">
+    <ol ref={ref} aria-label="13 módulos" className="flex items-center gap-[6px]">
       {Array.from({ length: N }, (_, i) => {
         const ultima = i === N - 1
         return (
