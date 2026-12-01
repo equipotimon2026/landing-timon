@@ -12,7 +12,7 @@ import { ShieldCheck } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: `${OFERTA.nombre} · Programa Timon`,
-  description: `Un programa de 14 días, desde tu casa: ${TOTAL_STOPS} paradas y un informe personalizado con tus carreras, dónde estudiarlas y de qué vas a trabajar.`,
+  description: `Un programa de 14 días, desde tu casa: ${TOTAL_STOPS} módulos y un informe personalizado con tus carreras, dónde estudiarlas y de qué vas a trabajar.`,
 }
 
 /**
@@ -116,7 +116,7 @@ const PREGUNTAS: Barra[] = [
     lineas: [
       'No es un test. Es un recorrido. Desde tu casa.',
       'Cero respuestas correctas. Lo que importa es cómo pensás.',
-      `Primero hacés ${TOTAL_STOPS} paradas cortas, de menos de 10 minutos, desde el celular.`,
+      `Primero hacés ${TOTAL_STOPS} módulos cortos, de menos de 10 minutos, desde el celular.`,
       'Es lo mismo que miran los profesionales: intereses, inteligencias y forma de pensar.',
       'Después hablás con profesionales y tu familia suma su mirada.',
       'Al final, 15 agentes de inteligencia artificial cruzan todo y arman tu informe.',
@@ -148,7 +148,7 @@ const PREGUNTAS: Barra[] = [
   {
     q: '¿Cuánto cuesta?',
     lineas: [
-      `Las ${FREE_STOPS} primeras paradas son gratis.`,
+      `Los ${FREE_STOPS} primeros módulos son gratis.`,
       'El precio del programa lo hablamos con tu familia en una llamada. Esto nos permite:',
       '1) conocer a cada familia (llamamos nosotros, los fundadores)',
       `2) acompañar de cerca a los primeros ${COHORTE_CUPO} alumnos`,

@@ -86,7 +86,7 @@ export function HeroEntrada() {
             <span className="serif-accent text-[var(--ocean)]">Es entenderte.</span>
           </h1>
           <p className="mt-4 max-w-[32rem] text-[16px] leading-relaxed text-[var(--hueso)] sm:text-[18px]">
-            {TOTAL_STOPS} paradas cortas para saber quién sos antes de decidir qué
+            {TOTAL_STOPS} módulos cortos para saber quién sos antes de decidir qué
             estudiar. Sin respuestas correctas, sin apuro, y con alguien que te
             acompaña.
           </p>
@@ -203,7 +203,7 @@ export function HeroEntrada() {
 
               <p className="text-center text-[12.5px] leading-snug text-[var(--hueso)]">
                 {pestana === 'crear'
-                  ? `Las primeras ${FREE_STOPS} paradas son gratis. Tu colegio nunca ve tus respuestas.`
+                  ? `Los primeros ${FREE_STOPS} módulos son gratis. Tu colegio nunca ve tus respuestas.`
                   : 'Te dejo justo donde lo dejaste.'}
               </p>
             </form>
