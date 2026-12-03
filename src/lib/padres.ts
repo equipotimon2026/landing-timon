@@ -94,6 +94,23 @@ export function urlLlamadaFamilia(token: string) {
 export const AGENDA_URL =
   process.env.NEXT_PUBLIC_AGENDA_URL || 'https://calendly.com/facundo-cognisanalytics/new-meeting'
 
+/**
+ * WhatsApp del equipo para los padres (reunión con Facu, 03/12/2026): reemplaza
+ * al Calendly porque el padre escribe primero y ya nos queda su número, sin
+ * comprometerse a una reunión. Solo dígitos, con código de país y sin el 15
+ * (ej. 5491123456789). NEXT_PUBLIC_WHATSAPP_NUMERO lo pisa.
+ */
+export const WHATSAPP_NUMERO = (process.env.NEXT_PUBLIC_WHATSAPP_NUMERO || '__NUMERO__').replace(/\D/g, '')
+
+/**
+ * Link a wa.me con un mensaje ya escrito. `origen` (video1, video2...) va al
+ * final entre paréntesis para saber de qué anuncio vino cada padre.
+ */
+export function urlWhatsappEquipo(origen?: string) {
+  const texto = `Hola! Quiero saber cómo funciona Timon para mi hijo/a.${origen ? ` (${origen})` : ''}`
+  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`
+}
+
 /** Token de familia con forma razonable (lo genera la app: minúsculas y números). */
 export function tokenValido(token: unknown): token is string {
   return typeof token === 'string' && /^[A-Za-z0-9_-]{6,200}$/.test(token)

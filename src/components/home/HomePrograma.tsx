@@ -12,7 +12,7 @@ import { Aparece } from '@/components/home/Aparece'
 import { Dibujo, Nota, Trazo } from '@/components/home/Dibujo'
 import { Areas } from '@/components/home/Areas'
 import { Contador } from '@/components/home/Contador'
-import { Agenda } from '@/components/home/Agenda'
+import { ContactoWhatsapp, WhatsappFlotante } from '@/components/home/Whatsapp'
 import { Isologo } from '@/components/home/Isotipo'
 import { CONTACT_EMAIL } from '@/lib/programa'
 import type { CopyHome, Publico } from '@/lib/variantes'
@@ -24,8 +24,8 @@ import { Resaltado } from '@/components/home/Resaltado'
  * Hilo: elegir es difícil → Timon lo acompaña con el mundo real → elige con
  * claridad. Dolor → la red → cómo funciona → qué recibís → prueba →
  * formulario → objeciones. Poco texto: cada sección se entiende por el
- * visual. El CTA se repite en cuatro momentos y siempre lleva al formulario
- * (/api/padres). No se muestra precio. Textos y fuentes: docs/wording-v2.md.
+ * visual. El CTA se repite en cuatro momentos y siempre lleva al contacto por
+ * WhatsApp (#anotalo, desde el 03/12; antes Calendly). No se muestra precio. Textos y fuentes: docs/wording-v2.md.
  *
  * Con `publico="chicos"` la misma página le habla al chico (/chicos): mismo
  * visual y mismos componentes, con el copy de COPY_CHICOS y un botón que lleva
@@ -234,7 +234,7 @@ export function HomePrograma({
                     <Cta accion={copy.accion} tono="terra" claro />
                   </div>
                 ) : (
-                  <Agenda origen={origen} />
+                  <ContactoWhatsapp origen={origen} />
                 )}
               </div>
             </div>
@@ -294,6 +294,7 @@ export function HomePrograma({
       </footer>
 
       <CtaFija accion={copy.accion} />
+      {!esChico && <WhatsappFlotante origen={origen} />}
     </div>
   )
 }

@@ -61,8 +61,8 @@ export const COPY_BASE: CopyHome = {
   appTitular: 'Esto es lo que hace **tu hijo en Timon**.',
   paraVosTitular: 'Vos sabés en qué anda **sin tener que preguntarle**.',
   pruebaTitular: 'Trabajamos con quienes **acompañan esta decisión**.',
-  formTitular: 'Elegí **día y horario**.',
-  formBajada: 'Una charla corta con el equipo para contarte cómo funciona. No te cobramos nada por agendar.',
+  formTitular: 'Escribinos por **WhatsApp**.',
+  formBajada: 'Te contamos cómo funciona y respondemos tus dudas. Sin compromiso.',
   preguntasTitular: 'Lo que **suelen preguntarnos**.',
   preguntas: [
     {
@@ -102,7 +102,7 @@ export const COPY_BASE: CopyHome = {
     texto: 'Quiero que mi hijo lo haga',
     corto: 'Quiero que lo haga',
     destino: '#anotalo',
-    micro: 'Elegís día y horario para hablar con nosotros. No te cobramos nada por agendar.',
+    micro: 'Nos escribís por WhatsApp y te respondemos. Sin compromiso.',
   },
 }
 
