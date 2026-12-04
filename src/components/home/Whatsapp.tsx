@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect } from 'react'
 import { urlWhatsappEquipo } from '@/lib/padres'
 
 /**
@@ -8,12 +9,21 @@ import { urlWhatsappEquipo } from '@/lib/padres'
  * mensaje, nos queda su número y puede preguntar sin comprometerse a una
  * reunión. No conviven las dos opciones: solo WhatsApp por unos días.
  *
- * Al tocar cualquiera de los dos botones se marca el Lead para la pauta (el
- * pixel de Meta solo carga en /video1, /video2...), como antes al agendar.
+ * Desde el 04/12 todos los botones de padres (header, hero, CTAs, barra fija
+ * y este flotante) abren WhatsApp directo, y cualquier clic a wa.me marca el
+ * Lead para la pauta (el pixel de Meta solo carga en /video1, /video2...).
  */
 
-function marcarLead() {
-  ;(window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.('track', 'Lead')
+/** Escucha los clics a wa.me de toda la página y marca el Lead una vez por clic. */
+function useLeadAlEscribir() {
+  useEffect(() => {
+    const alTocar = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="https://wa.me/"]')
+      if (a) (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.('track', 'Lead')
+    }
+    document.addEventListener('click', alTocar)
+    return () => document.removeEventListener('click', alTocar)
+  }, [])
 }
 
 /** El logo de WhatsApp, del color del texto. */
@@ -33,7 +43,6 @@ export function ContactoWhatsapp({ origen }: { origen?: string } = {}) {
         href={urlWhatsappEquipo(origen)}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={marcarLead}
         className="btn w-full sm:w-auto"
       >
         <LogoWhatsapp size={20} /> Escribinos por WhatsApp
@@ -48,12 +57,12 @@ export function ContactoWhatsapp({ origen }: { origen?: string } = {}) {
  * más arriba para no taparse con la barra fija del botón principal.
  */
 export function WhatsappFlotante({ origen }: { origen?: string } = {}) {
+  useLeadAlEscribir()
   return (
     <a
       href={urlWhatsappEquipo(origen)}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={marcarLead}
       aria-label="Escribinos por WhatsApp"
       className="fixed bottom-[88px] right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_-10px_rgba(15,31,54,0.55)] transition-transform duration-200 hover:scale-105 active:scale-95 motion-reduce:transition-none md:bottom-6 md:right-6"
     >

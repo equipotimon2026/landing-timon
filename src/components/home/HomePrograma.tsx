@@ -17,6 +17,7 @@ import { Isologo } from '@/components/home/Isotipo'
 import { CONTACT_EMAIL } from '@/lib/programa'
 import type { CopyHome, Publico } from '@/lib/variantes'
 import { Resaltado } from '@/components/home/Resaltado'
+import { urlWhatsappEquipo } from '@/lib/padres'
 
 /**
  * Home · Programa Timon (14/11/2026). La usan / y las variantes por video
@@ -76,6 +77,8 @@ export function HomePrograma({
   publico?: Publico
 }) {
   const esChico = publico === 'chicos'
+  // Padres: el botón principal abre WhatsApp con el mensaje ya escrito (04/12).
+  const accion = esChico ? copy.accion : { ...copy.accion, destino: urlWhatsappEquipo(origen) }
   return (
     <div className="home min-h-screen overflow-x-clip">
       <ScrollSuave />
@@ -85,10 +88,10 @@ export function HomePrograma({
       >
         Saltar al contenido
       </a>
-      <Header accion={copy.accion} />
+      <Header accion={accion} />
 
       <main id="contenido">
-        <Hero titular={copy.heroTitular} bajada={copy.heroBajada} accion={copy.accion} publico={publico} />
+        <Hero titular={copy.heroTitular} bajada={copy.heroBajada} accion={accion} publico={publico} />
 
         {/* ── 1. Dolor (crema) ─────────────────────────────────────────── */}
         <section className="px-3 sm:px-5">
@@ -134,7 +137,7 @@ export function HomePrograma({
             ))}
           </dl>
           <div className="mt-16">
-            <Cta accion={copy.accion} tono="terra" claro />
+            <Cta accion={accion} tono="terra" claro />
           </div>
         </section>
 
@@ -162,7 +165,7 @@ export function HomePrograma({
             <ParaVos publico={publico} />
           </Aparece>
           <div className="mt-12">
-            <Cta accion={copy.accion} />
+            <Cta accion={accion} />
           </div>
         </section>
 
@@ -231,7 +234,7 @@ export function HomePrograma({
               <div className="mt-8 sm:mt-4">
                 {esChico ? (
                   <div className="mt-6 sm:mt-10">
-                    <Cta accion={copy.accion} tono="terra" claro />
+                    <Cta accion={accion} tono="terra" claro />
                   </div>
                 ) : (
                   <ContactoWhatsapp origen={origen} />
@@ -251,7 +254,7 @@ export function HomePrograma({
               <Resaltado texto={copy.preguntasTitular} />
             </h2>
             <div className="mt-8">
-              <Cta accion={copy.accion} tono="terra" alineado="izquierda" />
+              <Cta accion={accion} tono="terra" alineado="izquierda" />
             </div>
           </div>
           <div className="border-b border-[var(--borde)]">
@@ -293,7 +296,7 @@ export function HomePrograma({
         </div>
       </footer>
 
-      <CtaFija accion={copy.accion} />
+      <CtaFija accion={accion} />
       {!esChico && <WhatsappFlotante origen={origen} />}
     </div>
   )

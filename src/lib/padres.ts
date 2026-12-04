@@ -111,6 +111,11 @@ export function urlWhatsappEquipo(origen?: string) {
   return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`
 }
 
+/** Para los <a> del botón principal: WhatsApp se abre en otra pestaña. */
+export function propsDestino(destino: string) {
+  return destino.startsWith('https://wa.me/') ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+}
+
 /** Token de familia con forma razonable (lo genera la app: minúsculas y números). */
 export function tokenValido(token: unknown): token is string {
   return typeof token === 'string' && /^[A-Za-z0-9_-]{6,200}$/.test(token)
