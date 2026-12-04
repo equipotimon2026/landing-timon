@@ -100,7 +100,7 @@ export const AGENDA_URL =
  * comprometerse a una reunión. Solo dígitos, con código de país y sin el 15
  * (ej. 5491123456789). NEXT_PUBLIC_WHATSAPP_NUMERO lo pisa.
  */
-export const WHATSAPP_NUMERO = (process.env.NEXT_PUBLIC_WHATSAPP_NUMERO || '__NUMERO__').replace(/\D/g, '')
+export const WHATSAPP_NUMERO = (process.env.NEXT_PUBLIC_WHATSAPP_NUMERO || '5491155794935').replace(/\D/g, '')
 
 /**
  * Link a wa.me con un mensaje ya escrito. `origen` (video1, video2...) va al
