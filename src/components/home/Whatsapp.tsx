@@ -36,11 +36,11 @@ export function LogoWhatsapp({ size = 22, className = '' }: { size?: number; cla
 }
 
 /** La tarjeta de la sección #anotalo, donde antes estaba el calendario. */
-export function ContactoWhatsapp({ origen }: { origen?: string } = {}) {
+export function ContactoWhatsapp() {
   return (
     <div className="mx-auto max-w-[560px] rounded-[26px] bg-white px-6 py-10 text-center text-[var(--tinta)] shadow-[0_0_0_1px_rgba(15,31,54,0.05),0_30px_70px_-40px_rgba(15,31,54,0.3)] sm:px-10">
       <a
-        href={urlWhatsappEquipo(origen)}
+        href={urlWhatsappEquipo()}
         target="_blank"
         rel="noopener noreferrer"
         className="btn w-full sm:w-auto"
@@ -56,11 +56,11 @@ export function ContactoWhatsapp({ origen }: { origen?: string } = {}) {
  * El botón redondo fijo abajo a la derecha, en toda la página. En el celu va
  * más arriba para no taparse con la barra fija del botón principal.
  */
-export function WhatsappFlotante({ origen }: { origen?: string } = {}) {
+export function WhatsappFlotante() {
   useLeadAlEscribir()
   return (
     <a
-      href={urlWhatsappEquipo(origen)}
+      href={urlWhatsappEquipo()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escribinos por WhatsApp"

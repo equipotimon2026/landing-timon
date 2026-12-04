@@ -69,16 +69,16 @@ const TONOS_CITA = [
 
 export function HomePrograma({
   copy,
-  origen,
   publico = 'padres',
 }: {
   copy: CopyHome
+  /** La variante (video1...). Lo usaba la Agenda; el WhatsApp no lo manda (04/12). */
   origen?: string
   publico?: Publico
 }) {
   const esChico = publico === 'chicos'
   // Padres: el botón principal abre WhatsApp con el mensaje ya escrito (04/12).
-  const accion = esChico ? copy.accion : { ...copy.accion, destino: urlWhatsappEquipo(origen) }
+  const accion = esChico ? copy.accion : { ...copy.accion, destino: urlWhatsappEquipo() }
   return (
     <div className="home min-h-screen overflow-x-clip">
       <ScrollSuave />
@@ -237,7 +237,7 @@ export function HomePrograma({
                     <Cta accion={accion} tono="terra" claro />
                   </div>
                 ) : (
-                  <ContactoWhatsapp origen={origen} />
+                  <ContactoWhatsapp />
                 )}
               </div>
             </div>
@@ -297,7 +297,7 @@ export function HomePrograma({
       </footer>
 
       <CtaFija accion={accion} />
-      {!esChico && <WhatsappFlotante origen={origen} />}
+      {!esChico && <WhatsappFlotante />}
     </div>
   )
 }

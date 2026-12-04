@@ -102,12 +102,9 @@ export const AGENDA_URL =
  */
 export const WHATSAPP_NUMERO = (process.env.NEXT_PUBLIC_WHATSAPP_NUMERO || '5491155794935').replace(/\D/g, '')
 
-/**
- * Link a wa.me con un mensaje ya escrito. `origen` (video1, video2...) va al
- * final entre paréntesis para saber de qué anuncio vino cada padre.
- */
-export function urlWhatsappEquipo(origen?: string) {
-  const texto = `Hola! Quiero saber cómo funciona Timon para mi hijo/a.${origen ? ` (${origen})` : ''}`
+/** Link a wa.me con un mensaje ya escrito, igual en todas las páginas. */
+export function urlWhatsappEquipo() {
+  const texto = 'Hola! Quiero saber cómo funciona Timon para mi hijo/a.'
   return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`
 }
 
