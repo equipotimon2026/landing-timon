@@ -291,3 +291,17 @@ server desde la Mac por la red local.
 
 **Pendiente de Nico:** Timon vs Timón; CTA "Quiero anotar a mi hijo" (¿neutro?); los
 pendientes previos de `docs/wording-v2.md`.
+
+## 03/12/2026 · Calendly → WhatsApp
+
+**Qué se decidió.** En la reunión con Facu (03/12) se vio que desde el cambio al
+Calendly (01/12) entró un solo lead contra 4-5 por día antes. Se saca el calendario
+y el contacto pasa a ser WhatsApp: botón en #anotalo y botón flotante en las páginas
+de padres (no en /chicos). El padre escribe primero, nos queda su número y no tiene
+que comprometerse a una reunión. El mensaje prearmado es el mismo en todas las
+páginas: el 04/12 Nico pidió no incluir el origen (video1, video2). Desde el 04/12
+todos los botones de padres abren WhatsApp. El Lead de Meta se marca al tocar el botón.
+Número en `WHATSAPP_NUMERO` (src/lib/padres.ts) o `NEXT_PUBLIC_WHATSAPP_NUMERO`.
+
+**Qué se descartó.** Dejar Calendly y WhatsApp en paralelo: se acordó probar unos
+días solo con WhatsApp. `Agenda.tsx` queda sin uso por si se vuelve atrás.

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Isotipo } from './Isotipo'
 import { URL_ENTRAR } from '@/lib/landing'
 import type { Accion } from '@/lib/variantes'
+import { propsDestino } from '@/lib/padres'
 
 const LINKS = [
   { href: '#app', texto: 'Cómo funciona' },
@@ -39,6 +40,7 @@ export function Header({ accion }: { accion: Accion }) {
           </a>
           <a
             href={accion.destino}
+            {...propsDestino(accion.destino)}
             className="ml-1.5 hidden h-9 items-center sm:inline-flex whitespace-nowrap rounded-full bg-[var(--terra)] px-3.5 text-[13px] font-semibold text-white sm:ml-2 sm:h-10 sm:px-5 sm:text-[14px] shadow-[0_3px_0_var(--terra-hondo)] transition-[background-color,transform,box-shadow] hover:bg-[#bd7252] active:translate-y-[3px] active:shadow-none"
           >
             {accion.corto ?? accion.texto}
