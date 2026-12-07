@@ -12,11 +12,12 @@ import { Aparece } from '@/components/home/Aparece'
 import { Dibujo, Nota, Trazo } from '@/components/home/Dibujo'
 import { Areas } from '@/components/home/Areas'
 import { Contador } from '@/components/home/Contador'
-import { Agenda } from '@/components/home/Agenda'
+import { ContactoWhatsapp, WhatsappFlotante } from '@/components/home/Whatsapp'
 import { Isologo } from '@/components/home/Isotipo'
 import { CONTACT_EMAIL } from '@/lib/programa'
 import type { CopyHome, Publico } from '@/lib/variantes'
 import { Resaltado } from '@/components/home/Resaltado'
+import { urlWhatsappEquipo } from '@/lib/padres'
 
 /**
  * Home · Programa Timon (14/11/2026). La usan / y las variantes por video
@@ -24,8 +25,8 @@ import { Resaltado } from '@/components/home/Resaltado'
  * Hilo: elegir es difícil → Timon lo acompaña con el mundo real → elige con
  * claridad. Dolor → la red → cómo funciona → qué recibís → prueba →
  * formulario → objeciones. Poco texto: cada sección se entiende por el
- * visual. El CTA se repite en cuatro momentos y siempre lleva al formulario
- * (/api/padres). No se muestra precio. Textos y fuentes: docs/wording-v2.md.
+ * visual. El CTA se repite en cuatro momentos y siempre lleva al contacto por
+ * WhatsApp (#anotalo, desde el 03/12; antes Calendly). No se muestra precio. Textos y fuentes: docs/wording-v2.md.
  *
  * Con `publico="chicos"` la misma página le habla al chico (/chicos): mismo
  * visual y mismos componentes, con el copy de COPY_CHICOS y un botón que lleva
@@ -68,14 +69,16 @@ const TONOS_CITA = [
 
 export function HomePrograma({
   copy,
-  origen,
   publico = 'padres',
 }: {
   copy: CopyHome
+  /** La variante (video1...). Lo usaba la Agenda; el WhatsApp no lo manda (04/12). */
   origen?: string
   publico?: Publico
 }) {
   const esChico = publico === 'chicos'
+  // Padres: el botón principal abre WhatsApp con el mensaje ya escrito (04/12).
+  const accion = esChico ? copy.accion : { ...copy.accion, destino: urlWhatsappEquipo() }
   return (
     <div className="home min-h-screen overflow-x-clip">
       <ScrollSuave />
@@ -85,10 +88,10 @@ export function HomePrograma({
       >
         Saltar al contenido
       </a>
-      <Header accion={copy.accion} />
+      <Header accion={accion} />
 
       <main id="contenido">
-        <Hero titular={copy.heroTitular} bajada={copy.heroBajada} accion={copy.accion} publico={publico} />
+        <Hero titular={copy.heroTitular} bajada={copy.heroBajada} accion={accion} publico={publico} />
 
         {/* ── 1. Dolor (crema) ─────────────────────────────────────────── */}
         <section className="px-3 sm:px-5">
@@ -134,7 +137,7 @@ export function HomePrograma({
             ))}
           </dl>
           <div className="mt-16">
-            <Cta accion={copy.accion} tono="terra" claro />
+            <Cta accion={accion} tono="terra" claro />
           </div>
         </section>
 
@@ -162,7 +165,7 @@ export function HomePrograma({
             <ParaVos publico={publico} />
           </Aparece>
           <div className="mt-12">
-            <Cta accion={copy.accion} />
+            <Cta accion={accion} />
           </div>
         </section>
 
@@ -231,10 +234,10 @@ export function HomePrograma({
               <div className="mt-8 sm:mt-4">
                 {esChico ? (
                   <div className="mt-6 sm:mt-10">
-                    <Cta accion={copy.accion} tono="terra" claro />
+                    <Cta accion={accion} tono="terra" claro />
                   </div>
                 ) : (
-                  <Agenda origen={origen} />
+                  <ContactoWhatsapp />
                 )}
               </div>
             </div>
@@ -251,7 +254,7 @@ export function HomePrograma({
               <Resaltado texto={copy.preguntasTitular} />
             </h2>
             <div className="mt-8">
-              <Cta accion={copy.accion} tono="terra" alineado="izquierda" />
+              <Cta accion={accion} tono="terra" alineado="izquierda" />
             </div>
           </div>
           <div className="border-b border-[var(--borde)]">
@@ -293,7 +296,8 @@ export function HomePrograma({
         </div>
       </footer>
 
-      <CtaFija accion={copy.accion} />
+      <CtaFija accion={accion} />
+      {!esChico && <WhatsappFlotante />}
     </div>
   )
 }

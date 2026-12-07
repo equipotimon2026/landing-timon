@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import type { Accion } from '@/lib/variantes'
+import { propsDestino } from '@/lib/padres'
 
 /**
  * El botón principal con su microcopia. Qué dice y a dónde lleva sale de
- * `accion` (src/lib/variantes.ts): en la home es el formulario de padres
- * (#anotalo) y en /chicos es crear la cuenta en la app.
+ * `accion` (src/lib/variantes.ts): en la home abre WhatsApp con el mensaje
+ * prearmado (04/12) y en /chicos es crear la cuenta en la app.
  */
 export function Cta({
   accion,
@@ -24,7 +25,7 @@ export function Cta({
 }) {
   return (
     <div className={`flex flex-col gap-3 ${alineado === 'centro' ? 'items-center text-center' : 'items-start'}`}>
-      <a href={accion.destino} className={`btn group ${tono === 'terra' ? 'btn-terra' : ''}`}>
+      <a href={accion.destino} {...propsDestino(accion.destino)} className={`btn group ${tono === 'terra' ? 'btn-terra' : ''}`}>
         {accion.texto}
         <ArrowRight size={18} aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
       </a>
@@ -63,6 +64,7 @@ export function CtaFija({ accion }: { accion: Accion }) {
     >
       <a
         href={accion.destino}
+        {...propsDestino(accion.destino)}
         tabIndex={ver ? 0 : -1}
         className="btn btn-terra w-full shadow-[0_4px_0_var(--terra-hondo),0_18px_40px_-12px_rgba(15,31,54,0.5)]"
       >
