@@ -9,6 +9,7 @@ import { MacBook } from './Dispositivos'
 import { EntradaChicos } from './EntradaChicos'
 import { Resaltado } from './Resaltado'
 import type { Accion, Publico } from '@/lib/variantes'
+import { propsDestino } from '@/lib/padres'
 
 /** El hero 3D (three.js) baja en su propio chunk y solo en el cliente. */
 const Escena3D = dynamic(() => import('./hero3d/Escena'), { ssr: false })
@@ -175,7 +176,7 @@ export function Hero({
             animate={{ opacity: 1, y: 0 }}
             transition={T({ duration: 0.9, ease: SUAVE, delay: 0.4 })}
           >
-            <a href={accion.destino} className="btn group">
+            <a href={accion.destino} {...propsDestino(accion.destino)} className="btn group">
               {accion.texto}
               <ArrowRight size={18} aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
             </a>
