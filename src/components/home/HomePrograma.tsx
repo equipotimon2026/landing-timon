@@ -9,7 +9,6 @@ import { ParaVos } from '@/components/home/ParaVos'
 import { Cta, CtaFija } from '@/components/home/Cta'
 import { ScrollSuave } from '@/components/home/ScrollSuave'
 import { Aparece } from '@/components/home/Aparece'
-import { Dibujo, Nota, Trazo } from '@/components/home/Dibujo'
 import { Areas } from '@/components/home/Areas'
 import { Contador } from '@/components/home/Contador'
 import { ContactoWhatsapp, WhatsappFlotante } from '@/components/home/Whatsapp'
@@ -18,6 +17,10 @@ import { CONTACT_EMAIL } from '@/lib/programa'
 import type { CopyHome, Publico } from '@/lib/variantes'
 import { Resaltado } from '@/components/home/Resaltado'
 import { urlWhatsappEquipo } from '@/lib/padres'
+import { RedReal } from '@/components/home/RedReal'
+import { Testimonios } from '@/components/home/Testimonios'
+import { Profesionales } from '@/components/home/Profesionales'
+import { FOTOS_RED, MINIMO_FOTOS_RED, PROFESIONALES, TESTIMONIOS } from '@/lib/prueba-real'
 
 /**
  * Home · Programa Timon (14/11/2026). La usan / y las variantes por video
@@ -79,6 +82,8 @@ export function HomePrograma({
   const esChico = publico === 'chicos'
   // Padres: el botón principal abre WhatsApp con el mensaje ya escrito (04/12).
   const accion = esChico ? copy.accion : { ...copy.accion, destino: urlWhatsappEquipo() }
+  // Con fotos reales de la red, la sección pasa a fondo blanco y reemplaza la ilustración (10/12).
+  const redConFotos = FOTOS_RED.length >= MINIMO_FOTOS_RED
   return (
     <div className="home min-h-screen overflow-x-clip">
       <ScrollSuave />
@@ -96,7 +101,6 @@ export function HomePrograma({
         {/* ── 1. Dolor (crema) ─────────────────────────────────────────── */}
         <section className="px-3 sm:px-5">
           <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[40px] bg-[var(--crema)] px-4 py-16 sm:px-10 sm:py-24">
-            <span aria-hidden className="blob blob-vivo -right-16 -top-24 h-72 w-72 bg-[var(--durazno)]" />
             <div className="relative">
               <Aparece className="px-2 text-center">
                 <h2 className={`${h2} mx-auto max-w-[15ch]`}>
@@ -111,25 +115,30 @@ export function HomePrograma({
         </section>
 
         {/* ── 2. Resultado: la red (navy) ──────────────────────────────── */}
-        <section id="red" className="scroll-mt-16 bg-[var(--navy)] py-24 text-white sm:py-32 mt-16 sm:mt-24">
+        <section
+          id="red"
+          className={`scroll-mt-16 py-24 sm:py-32 mt-16 sm:mt-24 ${redConFotos ? 'bg-white' : 'bg-[var(--navy)] text-white'}`}
+        >
           <Aparece className="px-5 text-center">
             <h2 className={`${h2} mx-auto max-w-[15ch]`}>
-              <Resaltado texto={copy.redTitular} clase="text-[var(--crema)]" />
+              <Resaltado texto={copy.redTitular} clase={redConFotos ? 'text-[var(--ocean)]' : 'text-[var(--crema)]'} />
             </h2>
-            <p className="mx-auto mt-5 max-w-[38ch] text-[19px] text-white/70">
+            <p className={`mx-auto mt-5 max-w-[38ch] text-[19px] ${redConFotos ? 'text-[var(--texto2)]' : 'text-white/70'}`}>
               {copy.redBajada}
             </p>
           </Aparece>
           <div className="mt-14 sm:mt-16">
-            <Red />
+            {redConFotos ? <RedReal fotos={FOTOS_RED} /> : <Red />}
           </div>
-          <div className="mt-16 sm:mt-20">
-            <Areas />
-          </div>
+          {!redConFotos && (
+            <div className="mt-16 sm:mt-20">
+              <Areas />
+            </div>
+          )}
           <dl className="mx-auto mt-16 grid max-w-[1080px] grid-cols-2 gap-y-12 px-5 lg:grid-cols-4">
             {NUMEROS.map((n) => (
               <div key={n.texto} className="flex flex-col-reverse border-l-2 border-[var(--terra)] pl-5">
-                <dt className="mt-2 text-[14px] text-white/60">{n.texto}</dt>
+                <dt className={`mt-2 text-[14px] ${redConFotos ? 'text-[var(--texto2)]' : 'text-white/60'}`}>{n.texto}</dt>
                 <dd className="display text-[clamp(2.6rem,5vw,4.2rem)]">
                   <Contador valor={n.valor} prefijo={n.prefijo} />
                 </dd>
@@ -137,7 +146,7 @@ export function HomePrograma({
             ))}
           </dl>
           <div className="mt-16">
-            <Cta accion={accion} tono="terra" claro />
+            <Cta accion={accion} tono="terra" claro={!redConFotos} />
           </div>
         </section>
 
@@ -200,6 +209,11 @@ export function HomePrograma({
               )
             })}
           </ul>
+          {TESTIMONIOS.length > 0 && (
+            <Aparece className="mt-4">
+              <Testimonios items={TESTIMONIOS} />
+            </Aparece>
+          )}
           <div className="mt-12 flex flex-col-reverse border-l-2 border-[var(--terra)] pl-5">
             <p className="mt-2 text-[16px] text-[var(--texto2)]">chicos ya usaron Timon</p>
             <p className="display text-[clamp(2.6rem,5vw,4.2rem)]">
@@ -211,8 +225,6 @@ export function HomePrograma({
         {/* ── 6. Formulario (ocean) ────────────────────────────────────── */}
         <section id="anotalo" className="scroll-mt-16 px-3 sm:px-5">
           <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[40px] bg-[var(--ocean)] px-3 py-16 sm:px-10 sm:py-24">
-            <span aria-hidden className="blob blob-vivo -left-24 -top-24 h-80 w-80 bg-white/10" />
-            <span aria-hidden className="blob blob-vivo -bottom-28 -right-16 h-96 w-96 bg-[var(--terra)] [animation-delay:-4s]" />
             <div className="relative mx-auto max-w-[940px]">
               <Aparece className="px-2 text-center text-white">
                 <h2 className={h2}>
@@ -221,15 +233,6 @@ export function HomePrograma({
                 <p className="mx-auto mt-5 max-w-[34ch] text-[19px] text-white/80">
                   {copy.formBajada}
                 </p>
-                <Dibujo retraso={0.6} className="relative mx-auto mt-2 hidden h-[60px] w-[220px] sm:block">
-                  <Nota className="left-0 top-1 text-[var(--crema)] [--giro:-4deg]">
-                    {esChico ? 'arrancás ahora' : 'te lleva 1 minuto'}
-                  </Nota>
-                  <svg viewBox="0 0 220 60" className="absolute inset-0 h-full w-full overflow-visible">
-                    <Trazo d="M150 18 C 176 22, 190 34, 186 54" color="crema" ancho={2.2} />
-                    <Trazo d="M176 46 L186 56 L196 45" color="crema" ancho={2.2} orden={1.6} />
-                  </svg>
-                </Dibujo>
               </Aparece>
               <div className="mt-8 sm:mt-4">
                 {esChico ? (
@@ -237,7 +240,10 @@ export function HomePrograma({
                     <Cta accion={accion} tono="terra" claro />
                   </div>
                 ) : (
-                  <ContactoWhatsapp />
+                  <>
+                    <ContactoWhatsapp />
+                    {PROFESIONALES.length > 0 && <Profesionales items={PROFESIONALES} />}
+                  </>
                 )}
               </div>
             </div>
