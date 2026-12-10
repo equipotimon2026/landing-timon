@@ -7,8 +7,8 @@ import { propsDestino } from '@/lib/padres'
 
 /**
  * El botón principal con su microcopia. Qué dice y a dónde lleva sale de
- * `accion` (src/lib/variantes.ts): en la home abre WhatsApp con el mensaje
- * prearmado (04/12) y en /chicos es crear la cuenta en la app.
+ * `accion` (src/lib/variantes.ts): en la home baja al calendario (#anotalo,
+ * desde el 10/12) y en /chicos es crear la cuenta en la app.
  */
 export function Cta({
   accion,

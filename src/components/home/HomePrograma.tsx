@@ -11,12 +11,12 @@ import { ScrollSuave } from '@/components/home/ScrollSuave'
 import { Aparece } from '@/components/home/Aparece'
 import { Areas } from '@/components/home/Areas'
 import { Contador } from '@/components/home/Contador'
-import { ContactoWhatsapp, WhatsappFlotante } from '@/components/home/Whatsapp'
+import { Agenda } from '@/components/home/Agenda'
+import { WhatsappFlotante } from '@/components/home/Whatsapp'
 import { Isologo } from '@/components/home/Isotipo'
 import { CONTACT_EMAIL } from '@/lib/programa'
 import type { CopyHome, Publico } from '@/lib/variantes'
 import { Resaltado } from '@/components/home/Resaltado'
-import { urlWhatsappEquipo } from '@/lib/padres'
 import { RedReal } from '@/components/home/RedReal'
 import { Testimonios } from '@/components/home/Testimonios'
 import { Profesionales } from '@/components/home/Profesionales'
@@ -28,8 +28,9 @@ import { FOTOS_RED, MINIMO_FOTOS_RED, PROFESIONALES, TESTIMONIOS } from '@/lib/p
  * Hilo: elegir es difícil → Timon lo acompaña con el mundo real → elige con
  * claridad. Dolor → la red → cómo funciona → qué recibís → prueba →
  * formulario → objeciones. Poco texto: cada sección se entiende por el
- * visual. El CTA se repite en cuatro momentos y siempre lleva al contacto por
- * WhatsApp (#anotalo, desde el 03/12; antes Calendly). No se muestra precio. Textos y fuentes: docs/wording-v2.md.
+ * visual. El CTA se repite en cuatro momentos y siempre lleva al calendario
+ * para agendar la charla (#anotalo). Del 03/12 al 10/12 llevó a WhatsApp; la
+ * reunión del 10/12 volvió al Calendly porque la campaña optimiza por agendados. No se muestra precio. Textos y fuentes: docs/wording-v2.md.
  *
  * Con `publico="chicos"` la misma página le habla al chico (/chicos): mismo
  * visual y mismos componentes, con el copy de COPY_CHICOS y un botón que lleva
@@ -72,16 +73,17 @@ const TONOS_CITA = [
 
 export function HomePrograma({
   copy,
+  origen,
   publico = 'padres',
 }: {
   copy: CopyHome
-  /** La variante (video1...). Lo usaba la Agenda; el WhatsApp no lo manda (04/12). */
+  /** La variante (video1...): la Agenda la manda como utm_source. */
   origen?: string
   publico?: Publico
 }) {
   const esChico = publico === 'chicos'
-  // Padres: el botón principal abre WhatsApp con el mensaje ya escrito (04/12).
-  const accion = esChico ? copy.accion : { ...copy.accion, destino: urlWhatsappEquipo() }
+  // Padres: el botón principal baja al calendario (#anotalo, desde el 10/12).
+  const accion = copy.accion
   // Con fotos reales de la red, la sección pasa a fondo blanco y reemplaza la ilustración (10/12).
   const redConFotos = FOTOS_RED.length >= MINIMO_FOTOS_RED
   return (
@@ -241,7 +243,7 @@ export function HomePrograma({
                   </div>
                 ) : (
                   <>
-                    <ContactoWhatsapp />
+                    <Agenda origen={origen} />
                     {PROFESIONALES.length > 0 && <Profesionales items={PROFESIONALES} />}
                   </>
                 )}
