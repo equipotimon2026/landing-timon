@@ -305,3 +305,22 @@ Número en `WHATSAPP_NUMERO` (src/lib/padres.ts) o `NEXT_PUBLIC_WHATSAPP_NUMERO`
 
 **Qué se descartó.** Dejar Calendly y WhatsApp en paralelo: se acordó probar unos
 días solo con WhatsApp. `Agenda.tsx` queda sin uso por si se vuelve atrás.
+
+---
+
+## 2026-12-10 — Material real que aparece solo y vuelta al Calendly
+
+**Qué se decidió.** La landing queda lista para mostrar material real: fotos de
+la red, testimonios y profesionales con su Calendly. Cada sección aparece sola
+cuando se carga su lista en `src/lib/prueba-real.ts`. Se sacan los blobs
+decorativos y la flecha dibujada de "te lleva 1 minuto". El botón principal de
+padres vuelve a bajar al calendario de #anotalo en lugar de abrir WhatsApp; el
+botón flotante de WhatsApp queda como canal secundario. Al agendar se marca
+`Schedule` además de `Lead`.
+
+**Por qué.** Reunión del 10/12/2026, antes de que vuelvan los anuncios: los
+visuales que parecían hechos con IA restaban confianza, la prueba tiene que
+ser gente real, y la campaña optimiza por agendados desde el 10/12.
+
+**Qué se descartó.** Placeholders visibles en producción ("foto acá",
+testimonios de ejemplo): una sección sin datos no se muestra.

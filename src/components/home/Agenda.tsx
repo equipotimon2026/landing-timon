@@ -11,7 +11,8 @@ import { AGENDA_URL } from '@/lib/padres'
  *
  * Usa el embed de Calendly por iframe (sin script externo). Cuando se agenda,
  * Calendly avisa por postMessage y ahí se marca el Lead para la pauta (el
- * pixel de Meta solo carga en /video1, /video2...). `origen` va como utm.
+ * pixel de Meta solo carga en /video1, /video2...). Desde el 10/12 la campaña
+ * optimiza por agendados: se manda también Schedule. `origen` va como utm.
  */
 export function Agenda({ origen }: { origen?: string } = {}) {
   // El dominio solo existe en el navegador: en el HTML del servidor queda null.
@@ -26,7 +27,9 @@ export function Agenda({ origen }: { origen?: string } = {}) {
       if (!/^https:\/\/([a-z0-9-]+\.)?calendly\.com$/.test(e.origin)) return
       const evento = (e.data as { event?: string } | null)?.event
       if (evento === 'calendly.event_scheduled') {
-        ;(window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.('track', 'Lead')
+        const fbq = (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq
+        fbq?.('track', 'Lead')
+        fbq?.('track', 'Schedule')
       }
     }
     window.addEventListener('message', alAgendar)
