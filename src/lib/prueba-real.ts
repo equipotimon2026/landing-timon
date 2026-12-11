@@ -7,13 +7,32 @@
  */
 
 export type FotoReal = { src: string; alt: string; pie: string }
-export type Testimonio = { nombre: string; rol: string; cita: string; foto: string }
+/** Sin `foto`, la tarjeta muestra las iniciales. `rol` vacío no se muestra. */
+export type Testimonio = { nombre: string; rol: string; cita: string; foto?: string }
 export type Profesional = { nombre: string; rol: string; foto: string; calendly: string }
 
 /** Fotos de entrevistas y eventos de la red. La grilla aparece con MINIMO_FOTOS_RED o más. */
 export const FOTOS_RED: FotoReal[] = []
 
-export const TESTIMONIOS: Testimonio[] = []
+/**
+ * Citas textuales (recortadas, sin cambiar palabras) que mandó Nico el 11/12.
+ * Fotos sin asignar todavía en public/real/ (psicologa-saco-verde,
+ * psicologa-videollamada, psicologo-escalinata): falta confirmar de quién es
+ * cada una. Se asigna agregando `foto: '/real/<archivo>.jpg'`.
+ */
+export const TESTIMONIOS: Testimonio[] = [
+  {
+    nombre: 'Juli y Mica',
+    rol: 'Equipo de orientación escolar, escuela privada de CABA',
+    cita: 'A algunos les sirvió para reafirmar lo que ya querían, a otros les abrió el abanico de posibilidades, y otra alumna logró decidirse a partir del trabajo realizado en la página.',
+  },
+  {
+    // Falta el nombre: no venía en el material.
+    nombre: 'Psicólogo',
+    rol: '',
+    cita: 'Como psicólogo, siempre desconfié de los tests vocacionales online porque suelen ser superficiales y reducen a un chico a tres etiquetas. Con Timon me pasó lo contrario. Se nota que hay criterio profesional detrás.',
+  },
+]
 
 export const PROFESIONALES: Profesional[] = []
 
