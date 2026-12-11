@@ -21,8 +21,19 @@ export function Testimonios({ items }: { items: Testimonio[] }) {
         >
           <p className="text-[18px] leading-[1.5]">“{t.cita}”</p>
           <div className="flex items-center gap-3">
-            {t.foto ? (
-              <Image src={t.foto} alt={t.nombre} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
+            {t.fotos?.length ? (
+              <div className="flex shrink-0 -space-x-3">
+                {t.fotos.map((src) => (
+                  <Image
+                    key={src}
+                    src={src}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="h-12 w-12 rounded-full border-2 border-white object-cover"
+                  />
+                ))}
+              </div>
             ) : (
               <span
                 aria-hidden
