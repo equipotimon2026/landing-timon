@@ -9,11 +9,38 @@ import { AGENDA_URL } from '@/lib/padres'
  * de Nico, 30/11/2026): el botón principal lleva directo acá, el padre elige
  * día y horario y recién después deja nombre y contacto. Sin formulario previo.
  *
- * Usa el embed de Calendly por iframe (sin script externo). Cuando se agenda,
- * Calendly avisa por postMessage y ahí se marca el Lead para la pauta (el
- * pixel de Meta solo carga en /video1, /video2...). Desde el 10/12 la campaña
- * optimiza por agendados: se manda también Schedule. `origen` va como utm.
+ * Usa el embed de Calendly por iframe (sin script externo). Calendly avisa por
+ * postMessage y con eso se marcan los eventos del pixel de Meta, que solo carga
+ * en /video1, /video2... (pedido de Facu, 16/12): AbrioCalendario cuando se ve
+ * el calendario y Schedule (más el Lead de siempre) cuando se agenda, una sola
+ * vez por turno. Los utm_source, utm_campaign y utm_content de la página pasan
+ * al Calendly; sin utm_source en la URL va la variante (`origen`).
  */
+
+type Fbq = (...a: unknown[]) => void
+type MensajeCalendly = { event?: string; payload?: { event?: { uri?: string } } }
+
+/** Turnos ya marcados. A nivel módulo: sobrevive re-montajes y StrictMode. */
+const agendados = new Set<string>()
+
+function alMensajeCalendly(e: MessageEvent) {
+  if (e.origin !== 'https://calendly.com') return
+  const data = e.data as MensajeCalendly | null
+  if (!data || !data.event) return
+  const fbq = (window as unknown as { fbq?: Fbq }).fbq
+  if (typeof fbq !== 'function') return
+  if (data.event === 'calendly.event_type_viewed') fbq('trackCustom', 'AbrioCalendario')
+  if (data.event === 'calendly.event_scheduled') {
+    const turno = data.payload?.event?.uri ?? 'sin-uri'
+    if (agendados.has(turno)) return
+    agendados.add(turno)
+    fbq('track', 'Lead')
+    fbq('track', 'Schedule')
+  }
+}
+
+const UTMS = ['utm_source', 'utm_campaign', 'utm_content'] as const
+
 export function Agenda({ origen }: { origen?: string } = {}) {
   // El dominio solo existe en el navegador: en el HTML del servidor queda null.
   const dominio = useSyncExternalStore(
@@ -21,19 +48,15 @@ export function Agenda({ origen }: { origen?: string } = {}) {
     () => window.location.host,
     () => null,
   )
+  const busqueda = useSyncExternalStore(
+    () => () => {},
+    () => window.location.search,
+    () => '',
+  )
 
   useEffect(() => {
-    const alAgendar = (e: MessageEvent) => {
-      if (!/^https:\/\/([a-z0-9-]+\.)?calendly\.com$/.test(e.origin)) return
-      const evento = (e.data as { event?: string } | null)?.event
-      if (evento === 'calendly.event_scheduled') {
-        const fbq = (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq
-        fbq?.('track', 'Lead')
-        fbq?.('track', 'Schedule')
-      }
-    }
-    window.addEventListener('message', alAgendar)
-    return () => window.removeEventListener('message', alAgendar)
+    window.addEventListener('message', alMensajeCalendly)
+    return () => window.removeEventListener('message', alMensajeCalendly)
   }, [])
 
   const src = useMemo(() => {
@@ -43,9 +66,14 @@ export function Agenda({ origen }: { origen?: string } = {}) {
     u.searchParams.set('embed_type', 'Inline')
     u.searchParams.set('hide_gdpr_banner', '1')
     u.searchParams.set('locale', 'es')
-    if (origen) u.searchParams.set('utm_source', origen)
+    const pagina = new URLSearchParams(busqueda)
+    for (const utm of UTMS) {
+      const valor = pagina.get(utm)
+      if (valor) u.searchParams.set(utm, valor)
+    }
+    if (!u.searchParams.has('utm_source') && origen) u.searchParams.set('utm_source', origen)
     return u.toString()
-  }, [dominio, origen])
+  }, [dominio, busqueda, origen])
 
   const esCalendly = AGENDA_URL.startsWith('https://calendly.com/')
 

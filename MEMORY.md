@@ -324,3 +324,20 @@ ser gente real, y la campaña optimiza por agendados desde el 10/12.
 
 **Qué se descartó.** Placeholders visibles en producción ("foto acá",
 testimonios de ejemplo): una sección sin datos no se muestra.
+
+---
+
+## 2026-12-16 — Píxel de Meta afinado para la campaña por Schedule
+
+**Qué se decidió.** Pedido de Facu (16/12) para la campaña nueva, que optimiza
+por `Schedule`. El Calendly inline de #anotalo y los botones que bajan a él ya
+estaban desde el 10/12; se suma: `AbrioCalendario` (trackCustom) cuando Calendly
+muestra el calendario, `Schedule` deduplicado por el URI del turno (una sola vez
+por turno aunque llegue el mensaje repetido o se re-monte el componente), origen
+del postMessage exacto `https://calendly.com`, y los `utm_source`,
+`utm_campaign` y `utm_content` de la URL pasan al iframe de Calendly (sin
+`utm_source` en la URL va la variante, como antes). Se sigue mandando `Lead`
+junto con `Schedule` para no cortar el histórico. WhatsApp flotante sigue igual.
+
+**Qué se descartó.** Página de gracias o disparo al cargar: duplicaría
+Schedule. El script oficial de Calendly (widget.js): el iframe ya alcanza.
