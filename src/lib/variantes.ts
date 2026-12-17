@@ -16,6 +16,7 @@
  */
 
 import { URL_EMPEZAR } from '@/lib/landing'
+import { LIST_PRICE_ARS, fmtArs } from '@/lib/pricing'
 
 export type Pregunta = { q: string; a: string }
 
@@ -82,7 +83,7 @@ export const COPY_BASE: CopyHome = {
     },
     {
       q: '¿Cuánto cuesta?',
-      a: 'Empezar es gratis y no pide tarjeta. Hace los primeros módulos y, si quieren que siga, el precio del recorrido completo lo hablamos con ustedes en la llamada.',
+      a: `Empezar es gratis y no pide tarjeta. Hace los primeros módulos y, si quieren que siga, el recorrido completo sale ${fmtArs(LIST_PRICE_ARS)}, en un solo pago. Para comparar: un proceso tradicional de 6 a 8 sesiones cuesta entre $500.000 y $900.000.`,
     },
     {
       q: '¿Puede hablar con un profesional?',
